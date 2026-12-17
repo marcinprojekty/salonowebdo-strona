@@ -100,6 +100,18 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
   .labels { page: etykiety; break-before: page; margin: 0; }
   .grid { grid-template-columns: 1fr 1fr; }
 }
+/* Ruch jak w aplikacji salonu: krótko, z wyłączeniem przy „ogranicz ruch” */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --d-press: 120ms; --d-fast: 160ms; --d-base: 220ms; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  button, a.cta, .related a { transition: transform var(--d-press) var(--ease-out), filter var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out); }
+  button:active, a.cta:active { transform: scale(.97); }
+  #wynik:not([hidden]) { animation: wejdz var(--d-base) var(--ease-out) both; }
+  .after:not([hidden]) { animation: wejdz var(--d-base) var(--ease-out) 80ms both; }
+  .err.drgnij { animation: drgnij 180ms var(--ease-out); }
+}
+@keyframes wejdz { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drgnij { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 </style>
 </head>
 <body>
@@ -166,6 +178,8 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
 </footer>
 
 <script>
+function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.classList.add("drgnij"); }
+
 (function () {
   // kody odpadów i terminy przechowywania – jak w aplikacji (silnik/kody.py) i w procedura.html
   var KODY = {
@@ -234,9 +248,9 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
     var nazwa = v("g-nazwa");
     var wybrane = Array.prototype.map.call(form.querySelectorAll("#g-zabiegi input:checked"), function (i) { return i.value; });
     var ileRaw = v("g-ile"), ile = Number(ileRaw);
-    if (!nazwa) { err.textContent = "Wpisz nazwę salonu."; document.getElementById("g-nazwa").focus(); return; }
-    if (!wybrane.length) { err.textContent = "Zaznacz co najmniej jeden zabieg."; form.querySelector("#g-zabiegi input").focus(); return; }
-    if (!/^\d+$/.test(ileRaw) || ile < 1 || ile > 12) { err.textContent = "Liczba etykiet na kod: od 1 do 12."; document.getElementById("g-ile").focus(); return; }
+    if (!nazwa) { drgnij(err); err.textContent = "Wpisz nazwę salonu."; document.getElementById("g-nazwa").focus(); return; }
+    if (!wybrane.length) { drgnij(err); err.textContent = "Zaznacz co najmniej jeden zabieg."; form.querySelector("#g-zabiegi input").focus(); return; }
+    if (!/^\d+$/.test(ileRaw) || ile < 1 || ile > 12) { drgnij(err); err.textContent = "Liczba etykiet na kod: od 1 do 12."; document.getElementById("g-ile").focus(); return; }
     var kody = [];
     wybrane.forEach(function (z) { ZABIEGI[z].forEach(function (k) { if (kody.indexOf(k) < 0) kody.push(k); }); });
     var lodowka = form.querySelector('input[name="lodowka"]:checked').value === "tak";

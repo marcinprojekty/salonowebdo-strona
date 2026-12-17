@@ -58,6 +58,18 @@ ol.steps li { margin: 0 0 12px; }
 .src { font-size: 14px; color: var(--ink-soft); }
 .src li { margin: 0 0 4px; }
 footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
+/* Ruch jak w aplikacji salonu: krótko, z wyłączeniem przy „ogranicz ruch” */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --d-press: 120ms; --d-fast: 160ms; --d-base: 220ms; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  button, a.cta, .related a { transition: transform var(--d-press) var(--ease-out), filter var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out); }
+  button:active, a.cta:active { transform: scale(.97); }
+  #wynik:not([hidden]) { animation: wejdz var(--d-base) var(--ease-out) both; }
+  .after:not([hidden]) { animation: wejdz var(--d-base) var(--ease-out) 80ms both; }
+  .err.drgnij { animation: drgnij 180ms var(--ease-out); }
+}
+@keyframes wejdz { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drgnij { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 </style>
 </head>
 <body>
