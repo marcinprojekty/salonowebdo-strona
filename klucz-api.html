@@ -47,6 +47,10 @@ ol.kroki > li > h2 { margin-top: 0; font-size: 20px; }
 ol.kroki > li > h2::before { content: counter(krok) ". "; color: var(--accent); }
 figure { margin: 14px 0 0; }
 figure svg { display: block; width: 100%; height: auto; max-width: 520px; font-family: "Onest", system-ui, sans-serif; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.btn-bdo { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+@media screen and (prefers-color-scheme: dark) { .btn-bdo { color: #1c0a11; } }
+.note-inline { font-size: 15px; color: var(--soft); }
 figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
 .foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 @media print { .top a.print, .foot { display: none; } body { background: #fff; } }
@@ -56,121 +60,46 @@ figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
 <main class="wrap">
 <div class="top"><a class="logo" href="./">Salonowe <span>BDO</span></a><a class="print" href="#" data-print>Drukuj lub zapisz jako PDF</a></div>
 <h1>Jak utworzyć klucz API w BDO</h1>
-<p class="lead">Klucz API łączy Twoje konto w BDO z aplikacją Salonowe BDO. Tworzysz go raz, zajmuje to około 5 minut. Potrzebne jest logowanie przez login.gov.pl (profil zaufany, e-dowód albo bankowość).</p>
-<p class="note">Rysunki to schematy – w BDO ekran może wyglądać trochę inaczej. Oficjalna instrukcja z prawdziwymi zrzutami ekranu: <a href="https://bdo.mos.gov.pl/wp-content/uploads/2023/04/BDO_IS_Instrukcja-generowania-kluczy-API.pdf" rel="noopener" target="_blank">Instrukcja generowania kluczy API (BDO, PDF)</a>.</p>
+<p class="lead">Klucz API łączy Twoje konto w BDO z aplikacją Salonowe BDO. Tworzysz go raz, zajmuje to około 5 minut. Hasła do BDO nikomu nie podajesz.</p>
+<p class="note">Zrzuty pochodzą z testowego BDO – prawdziwe BDO wygląda tak samo. Numery i klucze są zakryte. Kliknij zrzut, żeby go powiększyć.</p>
+
+<p><a class="btn-bdo" href="https://rejestr-bdo.mos.gov.pl/Company/Api" target="_blank" rel="noopener">Otwórz BDO w nowej karcie</a><br><span class="note-inline">Jeśli BDO jest już otwarte i masz wybraną firmę, link otworzy od razu stronę z kluczami (krok 4).</span></p>
 
 <ol class="kroki">
 <li>
 <h2>Zaloguj się do BDO</h2>
-<p>Wejdź na <b>rejestr-bdo.mos.gov.pl</b> i wybierz logowanie przez <b>login.gov.pl</b>.</p>
-<figure>
-<svg viewBox="0 0 360 200" role="img" aria-label="Schemat: strona logowania do BDO z przyciskiem logowania przez login.gov.pl">
-  <rect x="1" y="1" width="358" height="198" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <rect x="1" y="1" width="358" height="30" rx="12" fill="#e7ede9"/>
-  <rect x="14" y="9" width="250" height="14" rx="7" fill="#ffffff"/>
-  <text x="24" y="20" font-size="10" fill="#4a5a5b">rejestr-bdo.mos.gov.pl</text>
-  <text x="180" y="72" font-size="15" font-weight="700" fill="#1d2b2c" text-anchor="middle">Logowanie do BDO</text>
-  <rect x="85" y="96" width="190" height="40" rx="20" fill="#c8285e"/>
-  <text x="180" y="121" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Zaloguj przez login.gov.pl</text>
-  <text x="180" y="166" font-size="11" fill="#4a5a5b" text-anchor="middle">profil zaufany · e-dowód · bank</text>
-</svg>
-<figcaption>Schemat ekranu logowania</figcaption>
-</figure>
+<p>Wejdź na <b>rejestr-bdo.mos.gov.pl</b> i kliknij <b>„Login.gov.pl”</b> (profil zaufany, e-dowód albo bank).</p>
+<figure><a href="klucz/bdo-klucz-1.jpg" target="_blank" rel="noopener"><img src="klucz/bdo-klucz-1.jpg" width="665" height="263" loading="lazy" alt="Ekran logowania do BDO z przyciskiem Login.gov.pl"></a></figure>
 </li>
-
 <li>
-<h2>Wybierz swój salon</h2>
-<p>Na liście podmiotów przy swojej firmie kliknij <b>„Wybierz”</b>. Klucz będzie działał tylko dla tego podmiotu.</p>
-<figure>
-<svg viewBox="0 0 360 170" role="img" aria-label="Schemat: lista podmiotów z przyciskiem Wybierz przy salonie">
-  <rect x="1" y="1" width="358" height="168" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <text x="18" y="30" font-size="13" font-weight="700" fill="#1d2b2c">Lista podmiotów</text>
-  <rect x="14" y="46" width="332" height="46" rx="8" fill="#fbe9ef" stroke="#c8285e" stroke-width="2"/>
-  <text x="26" y="66" font-size="12" font-weight="700" fill="#1d2b2c">Twój salon</text>
-  <text x="26" y="82" font-size="10" fill="#4a5a5b">NIP 123 456 32 18 · nr rejestrowy 000123456</text>
-  <rect x="268" y="56" width="66" height="26" rx="13" fill="#c8285e"/>
-  <text x="301" y="73" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Wybierz</text>
-  <rect x="14" y="104" width="332" height="46" rx="8" fill="#ffffff" stroke="#d9e1dd"/>
-  <text x="26" y="124" font-size="12" fill="#4a5a5b">Inny podmiot (jeśli masz kilka)</text>
-  <rect x="268" y="114" width="66" height="26" rx="13" fill="#ffffff" stroke="#d9e1dd"/>
-  <text x="301" y="131" font-size="11" fill="#4a5a5b" text-anchor="middle">Wybierz</text>
-</svg>
-<figcaption>Schemat listy podmiotów</figcaption>
-</figure>
+<h2>Wybierz swoją firmę</h2>
+<p>W tabeli <b>„Wybierz podmiot”</b> przy swojej firmie kliknij <b>„Opcje”</b>, potem <b>„wybierz”</b>. Klucz będzie działał tylko dla tej firmy.</p>
+<figure><a href="klucz/bdo-klucz-2.jpg" target="_blank" rel="noopener"><img src="klucz/bdo-klucz-2.jpg" width="497" height="142" loading="lazy" alt="Wiersz firmy w tabeli, otwarte menu Opcje z przyciskiem wybierz"></a></figure>
 </li>
-
 <li>
-<h2>Otwórz zakładkę „API”</h2>
-<p>W górnym menu, w części dotyczącej Twojej firmy, wybierz <b>„API”</b>. U części użytkowników jest ono w menu <b>„Opcje” → „API”</b>.</p>
-<figure>
-<svg viewBox="0 0 360 150" role="img" aria-label="Schemat: górne menu BDO z zaznaczoną pozycją API">
-  <rect x="1" y="1" width="358" height="148" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <rect x="1" y="1" width="358" height="44" rx="12" fill="#1d2b2c"/>
-  <text x="18" y="28" font-size="11" fill="#ffffff">Twój salon ▾</text>
-  <text x="110" y="28" font-size="11" fill="#c9d3cf">Ewidencja</text>
-  <text x="180" y="28" font-size="11" fill="#c9d3cf">Sprawozdania</text>
-  <rect x="262" y="12" width="44" height="24" rx="12" fill="#c8285e"/>
-  <text x="284" y="28" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">API</text>
-  <path d="M284 52 L284 78" stroke="#c8285e" stroke-width="3" stroke-linecap="round"/>
-  <path d="M276 70 L284 80 L292 70" fill="none" stroke="#c8285e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="180" y="112" font-size="12" fill="#1d2b2c" text-anchor="middle">Lista aplikacji z dostępem do REST API</text>
-  <text x="180" y="130" font-size="10" fill="#4a5a5b" text-anchor="middle">(na początku pusta)</text>
-</svg>
-<figcaption>Schemat górnego menu</figcaption>
-</figure>
+<h2>Otwórz „API”</h2>
+<p>Na górze strony, przy <b>„Wybrany podmiot”</b>, kliknij <b>„OPCJE”</b>, potem <b>„API”</b>. Otworzy się strona „Lista aplikacji z dostępem do REST API”.</p>
+<figure><a href="klucz/bdo-klucz-3.jpg" target="_blank" rel="noopener"><img src="klucz/bdo-klucz-3.jpg" width="402" height="140" loading="lazy" alt="Menu OPCJE przy wybranym podmiocie z pozycją API"></a></figure>
 </li>
-
 <li>
-<h2>Dodaj nowy klucz</h2>
-<p>Kliknij przycisk dodania nowego klucza (<b>„+”</b> albo <b>„Nowa aplikacja”</b>) i wypełnij dwa pola:</p>
+<h2>Dodaj klucz</h2>
+<p>Kliknij zielony przycisk <b>„+ Nowa aplikacja”</b>. W oknie „Nowy klucz API” wpisz:</p>
 <ul>
 <li><b>Nazwa aplikacji:</b> Salonowe BDO</li>
-<li><b>Callback URL:</b> adres strony Salonowe BDO (pole jest wymagane, ale BDO go nie używa)</li>
+<li><b>Callback URL:</b> https://salonowebdo.pl (pole jest wymagane, ale BDO go nie używa)</li>
 </ul>
-<p>Na koniec kliknij <b>„Dodaj klucz API”</b>.</p>
-<figure>
-<svg viewBox="0 0 360 210" role="img" aria-label="Schemat: formularz dodania klucza API z polami Nazwa aplikacji i Callback URL">
-  <rect x="1" y="1" width="358" height="208" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <text x="18" y="30" font-size="13" font-weight="700" fill="#1d2b2c">Dodaj klucz API</text>
-  <text x="18" y="56" font-size="10" fill="#4a5a5b">Nazwa aplikacji</text>
-  <rect x="18" y="62" width="324" height="30" rx="6" fill="#ffffff" stroke="#c8285e" stroke-width="2"/>
-  <text x="28" y="82" font-size="12" fill="#1d2b2c">Salonowe BDO</text>
-  <text x="18" y="112" font-size="10" fill="#4a5a5b">Callback URL</text>
-  <rect x="18" y="118" width="324" height="30" rx="6" fill="#ffffff" stroke="#c8285e" stroke-width="2"/>
-  <text x="28" y="138" font-size="12" fill="#1d2b2c">https://… (adres Salonowe BDO)</text>
-  <rect x="190" y="164" width="152" height="32" rx="16" fill="#c8285e"/>
-  <text x="266" y="185" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Dodaj klucz API</text>
-  <text x="120" y="185" font-size="12" fill="#4a5a5b" text-anchor="middle">Anuluj</text>
-</svg>
-<figcaption>Schemat formularza nowego klucza</figcaption>
-</figure>
+<p>Kliknij <b>„Dodaj klucz API”</b>.</p>
+<figure><a href="klucz/bdo-klucz-4.jpg" target="_blank" rel="noopener"><img src="klucz/bdo-klucz-4.jpg" width="736" height="327" loading="lazy" alt="Okno Nowy klucz API z wypełnionymi polami"></a></figure>
 </li>
-
 <li>
-<h2>Skopiuj Client ID i Client Secret do aplikacji</h2>
-<p>Nowy klucz pojawi się w tabeli. Skopiuj <b>Client ID</b> i <b>Client Secret</b> w całości (z myślnikami) i wklej je w aplikacji Salonowe BDO w kroku <b>„1. Klucz API z BDO”</b>, a potem kliknij „Sprawdź klucz w BDO”.</p>
-<figure>
-<svg viewBox="0 0 360 230" role="img" aria-label="Schemat: tabela kluczy w BDO z kolumnami Client ID i Client Secret i strzałka do pól w aplikacji Salonowe BDO">
-  <rect x="1" y="1" width="358" height="110" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <text x="18" y="26" font-size="12" font-weight="700" fill="#1d2b2c">BDO: lista aplikacji z dostępem do REST API</text>
-  <text x="18" y="50" font-size="9" fill="#4a5a5b">Nazwa</text>
-  <text x="104" y="50" font-size="9" fill="#4a5a5b">Client ID</text>
-  <text x="232" y="50" font-size="9" fill="#4a5a5b">Client Secret</text>
-  <rect x="12" y="58" width="336" height="36" rx="6" fill="#fbe9ef"/>
-  <text x="18" y="80" font-size="10" fill="#1d2b2c">Salonowe BDO</text>
-  <text x="104" y="80" font-size="10" fill="#1d2b2c">3f2a91c0-…</text>
-  <text x="232" y="80" font-size="10" fill="#1d2b2c">k9QeT7…</text>
-  <path d="M180 116 L180 140" stroke="#c8285e" stroke-width="3" stroke-linecap="round"/>
-  <path d="M172 132 L180 142 L188 132" fill="none" stroke="#c8285e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="1" y="146" width="358" height="82" rx="12" fill="#ffffff" stroke="#d9e1dd" stroke-width="2"/>
-  <text x="18" y="168" font-size="12" font-weight="700" fill="#1d2b2c">Salonowe BDO: 1. Klucz API z BDO</text>
-  <rect x="18" y="178" width="156" height="34" rx="6" fill="#ffffff" stroke="#c8285e" stroke-width="2"/>
-  <text x="26" y="199" font-size="10" fill="#4a5a5b">Client ID</text>
-  <rect x="186" y="178" width="156" height="34" rx="6" fill="#ffffff" stroke="#c8285e" stroke-width="2"/>
-  <text x="194" y="199" font-size="10" fill="#4a5a5b">Client Secret</text>
-</svg>
-<figcaption>Schemat: skąd kopiujesz i dokąd wklejasz</figcaption>
-</figure>
+<h2>Skopiuj Client ID i Client Secret</h2>
+<p>Nowy klucz pojawi się w tabeli, w wierszu „Salonowe BDO”. Skopiuj w całości dwie wartości:</p>
+<ul>
+<li><b>Client ID</b> – 36 znaków z myślnikami,</li>
+<li><b>Client Secret</b> – dłuższy ciąg, 64 znaki.</li>
+</ul>
+<p>W aplikacji Salonowe BDO kliknij <b>„Dodaj salon”</b>, wklej obie wartości i kliknij <b>„Sprawdź połączenie z BDO”</b>. Gdy klucz działa, zobaczysz <b>„Połączono”</b> i nazwę swojej firmy.</p>
+<figure><a href="klucz/bdo-klucz-5.jpg" target="_blank" rel="noopener"><img src="klucz/bdo-klucz-5.jpg" width="780" height="107" loading="lazy" alt="Tabela aplikacji z kolumnami Client ID i Client Secret (wartości zakryte)"></a></figure>
 </li>
 </ol>
 
@@ -178,7 +107,7 @@ figcaption { font-size: 13px; color: var(--soft); margin-top: 6px; }
 <ul>
 <li><b>Klucz należy do osoby, która go utworzyła.</b> Najprościej, gdy tworzy go właściciel salonu albo osoba, która w BDO ma dostęp do ewidencji i sprawozdań. Jeśli ta osoba straci dostęp do BDO salonu, utwórz nowy klucz i wklej go w aplikacji.</li>
 <li><b>Nie wysyłaj klucza mailem, SMS-em ani na komunikatorze</b> – nikomu, także nam. Wklejasz go tylko w aplikacji, która przechowuje go zaszyfrowanego. Nie podajesz nigdzie loginu ani hasła do BDO.</li>
-<li><b>Klucz możesz w każdej chwili usunąć</b> w tej samej tabeli w BDO (ikona usuwania → „Tak, usuń”). Aplikacja traci wtedy dostęp do BDO Twojego salonu.</li>
+<li><b>Klucz możesz w każdej chwili usunąć</b> w tej samej tabeli w BDO (czerwony przycisk „Usuń” w wierszu klucza). Aplikacja traci wtedy dostęp do BDO Twojego salonu.</li>
 <li><b>Nie masz jeszcze wpisu do BDO?</b> Najpierw potrzebny jest wpis do rejestru BDO – napisz do nas, podpowiemy, jak złożyć wniosek.</li>
 </ul>
 <p>Coś nie działa albo ekran wygląda inaczej? Napisz na <a href="mailto:marcin.projekty.www@gmail.com">marcin.projekty.www@gmail.com</a> albo do strony „Salonowe BDO” na Facebooku – przeprowadzimy Cię krok po kroku.</p>
