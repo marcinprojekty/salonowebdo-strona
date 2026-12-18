@@ -428,7 +428,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
           <summary>Kto przetwarza Twoje dane</summary>
           <p>Administratorem danych jest Marcin Lipniak, kontakt: <a href="mailto:marcin.projekty.www@gmail.com">marcin.projekty.www@gmail.com</a>.</p>
           <p>Imię, e-mail, rodzaj salonu, informację o wpisie do BDO, źródło wejścia na stronę (np. nazwę posta albo reklamy) i wynik testu „Czy Twój salon musi być w BDO?” przetwarzamy na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), żeby napisać do Ciebie o starcie usługi i ustalić kolejność na liście. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem.</p>
-          <p>Dane trzymamy do startu usługi, najdłużej 12 miesięcy, albo do wycofania zgody. Zapisy trafiają do arkusza Google, a stronę udostępnia GitHub – dane mogą być przetwarzane w USA na podstawie programu EU-US Data Privacy Framework. Liczbę odwiedzin strony mierzy Cloudflare Web Analytics – bez plików cookies i bez danych, które pozwalają Cię rozpoznać.</p>
+          <p>Dane trzymamy do startu usługi, najdłużej 12 miesięcy, albo do wycofania zgody. Zapisy trafiają do arkusza Google, a stronę udostępnia GitHub – dane mogą być przetwarzane w USA na podstawie programu EU-US Data Privacy Framework. Liczbę odwiedzin strony mierzy Cloudflare Web Analytics, a to, do którego miejsca strony dochodzą odwiedzający i co klikają, PostHog (serwery w UE) – bez plików cookies, bez nagrywania ekranu i bez danych, które pozwalają Cię rozpoznać. Treści wpisanych w formularz nie wysyłamy do żadnego z nich.</p>
           <p>Masz prawo dostępu do danych, ich poprawienia, usunięcia, ograniczenia przetwarzania i przeniesienia, a także prawo skargi do Prezesa UODO. Podanie danych jest dobrowolne.</p>
         </details>
         <div class="done" id="join-done" tabindex="-1">
@@ -565,6 +565,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
       .then(function (res) {
         if (!res || !res.ok) throw new Error("odrzucone");
         join.classList.add("is-done");
+        if (window.posthog) posthog.capture("zapis_wyslany");
         document.getElementById("join-done").focus({ preventScroll: true });
         join.scrollIntoView({ block: "start" });
       })
@@ -576,5 +577,40 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "083949d0a2d549b28238888712822136"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- PostHog (serwery w UE, bez cookies, bez nagrywania): wejścia, dojście do ceny, kliknięcia w zapis i kontakt, wysłany zapis -->
+<script>
+(function () {
+  var KEY = "phc_CngKD7nBHZqjDaJZBfknjSXim6qkmxdenogwFQDVc6jW"; // publiczny klucz projektu z PostHoga (EU); pusty = pomiar wyłączony
+  if (!KEY) return;
+  // oficjalny loader PostHoga, skrócony do metod, których używamy
+  !function (t, e) { var p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; void 0 !== a ? u = e[a] = [] : a = "posthog", g(u, "capture"), e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+  posthog.init(KEY, {
+    api_host: "https://eu.i.posthog.com",
+    persistence: "memory",            // nic nie zapisujemy w przeglądarce, więc bez banera zgody
+    person_profiles: "identified_only",
+    autocapture: false,               // tylko zdarzenia wymienione niżej
+    capture_pageview: true,           // wejście razem z utm_source (np. instagram z bio)
+    capture_pageleave: true,
+    disable_session_recording: true,
+    disable_surveys: true,
+    advanced_disable_feature_flags: true
+  });
+  var cena = document.getElementById("cena-t");
+  if (cena && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { posthog.capture("cena_widoczna"); io.disconnect(); }
+    });
+    io.observe(cena);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href");
+    var miejsce = a.closest("header") ? "naglowek" : a.closest(".hero") ? "gora" : a.closest("#sprawdz") ? "test" : a.closest("footer") ? "stopka" : "inne";
+    if (h === "#zapisy") posthog.capture("klik_zapis", { miejsce: miejsce });
+    else if (h.indexOf("mailto:") === 0) posthog.capture("klik_kontakt", { miejsce: miejsce });
+  });
+})();
+</script>
 </body>
 </html>
