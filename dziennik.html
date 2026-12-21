@@ -147,7 +147,7 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
     </div>
     <div class="btns"><button class="go" type="submit">Pokaż dziennik</button></div>
     <p class="err" id="g-err" role="alert"></p>
-    <p class="note">Dziennik powstaje w Twojej przeglądarce – nic nie wysyłamy i niczego nie zapisujemy.</p>
+    <p class="note">Dziennik powstaje w Twojej przeglądarce – tego, co wpiszesz, nie wysyłamy i nie zapisujemy. Liczymy tylko wejścia i kliknięcia, bez plików cookies.</p>
   </form>
 
   <section id="wynik" hidden aria-label="Gotowy dziennik sterylizacji">
@@ -248,5 +248,6 @@ function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.cla
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "083949d0a2d549b28238888712822136"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="pomiar.js"></script>
 </body>
 </html>
