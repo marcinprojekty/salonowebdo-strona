@@ -5,10 +5,12 @@
 <link rel="canonical" href="https://salonowebdo.pl/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salonowe BDO – ewidencja odpadów dla salonów beauty</title>
-<meta name="description" content="Ewidencja odpadów salonu bez wpisywania: po każdym odbiorze przygotowujemy wpis do BDO, Ty go zatwierdzasz, a przed 15 marca czeka gotowe sprawozdanie. Sprawdź, czy Twój salon musi być w BDO.">
+<meta name="description" content="Karty odpadów w BDO dla gabinetów kosmetycznych, PMU i podologii. Sprawdź w 30 sekund, czy Twój salon musi być w BDO, zrób za darmo procedurę na kontrolę i zapisz się na listę startową.">
 <meta property="og:title" content="Salonowe BDO – ewidencja odpadów dla salonów beauty">
 <meta property="og:description" content="Sprawdź w minutę, czy Twój salon musi być w BDO.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://salonowebdo.pl/">
+<meta property="og:image" content="https://salonowebdo.pl/og.jpg">
 <meta name="theme-color" content="#f5f6f3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2b2c'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23c8285e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -69,10 +71,12 @@ h1 { font-size: clamp(36px, 5vw, 62px); line-height: 1.03; letter-spacing: -0.03
 .price-line b { font-size: 22px; color: var(--ink); letter-spacing: -0.01em; }
 .price-line em { font-style: normal; color: var(--accent); font-weight: 700; }
 .under { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
-.under a { font-weight: 600; color: var(--ink); }
+.now { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--ink-soft); max-width: 32em; }
+.now li { padding: 4px 0; }
+.now a { font-weight: 600; color: var(--ink); }
 
 /* prawdziwy ekran aplikacji (ciemny motyw aplikacji) */
-.shot { position: relative; z-index: 1; align-self: end; margin-bottom: -170px; }
+.shot { position: relative; z-index: 1; align-self: end; margin-bottom: -110px; }
 .phone { position: relative; margin: 0 auto; width: min(78vw, 300px); aspect-ratio: 9 / 19.2; padding: 11px; border-radius: 50px; background: #0b1011;
   box-shadow: inset 0 0 0 2px #3c494b, inset 0 0 0 4px #0b1011, 0 50px 80px -40px rgba(29, 43, 44, .65), 0 18px 30px -22px rgba(29, 43, 44, .5); }
 .phone::before, .phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #2b3638; }
@@ -140,6 +144,7 @@ legend { font-weight: 600; font-size: 17px; margin-bottom: 10px; padding: 0; }
 .result { margin-top: 8px; border-radius: 14px; padding: 16px 18px; background: var(--mist); font-size: 15.5px; }
 .result[data-state="tak"] { background: #fbe9ef; }
 .result[data-state="nie"] { background: #e6f1eb; }
+.result[data-state="zalezy"] { background: #fbf1dc; }
 .result strong { display: block; font-size: 18px; margin-bottom: 4px; }
 .result ul { margin: 8px 0 0; padding-left: 18px; }
 .result .btn { margin-top: 14px; width: 100%; }
@@ -170,6 +175,8 @@ form.join .btn { grid-column: 1 / -1; width: 100%; }
 .form-msg { grid-column: 1 / -1; margin: 0; font-weight: 500; }
 .form-msg:empty { display: none; }
 .form-msg[data-state="err"] { color: #ffb3c8; }
+.maker { grid-column: 1 / -1; margin: 4px 0 0; padding-top: 16px; border-top: 1px solid #3a4c4d; font-size: 15px; color: #c9d4d2; }
+.maker b { color: #fff; }
 .privacy { grid-column: 1 / -1; font-size: 13px; color: #c9d4d2; }
 .privacy summary { cursor: pointer; font-weight: 600; }
 .privacy p { margin: 8px 0 0; max-width: 60em; }
@@ -235,6 +242,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
   .hero .wrap { padding-bottom: 40px; }
   .shot { margin-bottom: -110px; }
   .hero + section.band { padding-top: 140px; }
+  .signup { order: -1; min-width: 0; }
   .free { grid-template-columns: 1fr; }
   section { padding: 64px 0; }
 }
@@ -266,11 +274,15 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     <div class="wrap">
       <div>
         <p class="kicker">Dla gabinetów kosmetycznych, PMU, podologii i medycyny estetycznej</p>
-        <h1>Karty przekazania i sprawozdanie BDO robimy za Ciebie</h1>
-        <p class="lead">Po zabiegach zostają igły, ostrza albo materiały z krwią? Wtedy salon musi prowadzić BDO. Karty, odbiory i sprawozdanie robimy my, Ty tylko zatwierdzasz w telefonie.</p>
-        <p class="price-line"><b>39 zł / mies.</b> <span><em>29 zł</em> dla pierwszych 50 salonów z listy</span> <span>+ pierwszy miesiąc gratis</span></p>
+        <h1>Karty odpadów w BDO zrobimy za Ciebie</h1>
+        <p class="lead">Po zabiegach zostają igły, ostrza albo materiały z krwią? Wtedy salon zwykle musi być w BDO. Kończymy aplikację, która wystawi karty i przypilnuje odbiorów, a Ty tylko zatwierdzisz w telefonie.</p>
+        <p class="price-line"><b>Po starcie 39 zł / mies.</b> <span><em>29 zł</em> dla pierwszych 50 salonów z listy</span> <span>+ pierwszy miesiąc gratis</span></p>
         <a class="btn" href="#zapisy">Zapisz salon na listę startową</a>
-        <p class="under przed-startem">Bezpłatnie i bez karty. Ruszamy wkrótce – napiszemy przed startem.<br>Nie wiesz, czy musisz? <a href="#sprawdz">Sprawdź w 30 sekund</a></p>
+        <p class="under przed-startem">Dziś nic nie płacisz i nie dajesz nam dostępu do BDO. Napiszemy przed startem.</p>
+        <ul class="now">
+          <li>Boisz się kontroli sanepidu? <a href="procedura.html">Zrób za darmo procedurę odpadów</a></li>
+          <li>Nie wiesz, czy musisz być w BDO? <a href="#sprawdz">Sprawdź w 30 sekund</a></li>
+        </ul>
       </div>
       <div class="shot">
         <div class="phone" role="img" aria-label="Smartfon z aplikacją Salonowe BDO: odbiór z 2 listopada, 4,2 kg, czeka na przycisk Zatwierdzam; odbiór z 5 października potwierdzony w BDO, następny odbiór do 2 grudnia">
@@ -313,15 +325,15 @@ footer p { margin: 0 0 6px; max-width: 60em; }
 
   <section class="band" aria-labelledby="co-t">
     <div class="wrap">
-      <h2 class="sec" id="co-t">Ty tylko zatwierdzasz. Resztę BDO robimy my.</h2>
-      <p class="sec-lead">Odpady dalej odbiera Twoja firma. Zmienia się tylko to, kto pilnuje BDO.</p>
+      <h2 class="sec" id="co-t">Ty zatwierdzasz, my pilnujemy BDO</h2>
+      <p class="sec-lead">Tak to będzie działać po starcie. Odpady dalej odbiera ta sama firma co dziś.</p>
       <div class="split">
         <div>
           <h3>Ty</h3>
           <ul>
             <li><b>Raz podłączasz BDO</b><span>Tworzysz w BDO klucz dostępu – nie podajesz nam hasła. Około 10 minut z naszą pomocą, <a href="klucz-api.html">zobacz, jak to wygląda</a>.</span></li>
             <li><b>Przy odbiorze klikasz „Oddane”</b><span>Gdy kierowca zabiera odpady.</span></li>
-            <li><b>Raz w roku: „Zatwierdzam”</b><span>Sprawdzasz gotowe sprawozdanie w telefonie.</span></li>
+            <li><b>Po odbiorze: „Zatwierdzam”</b><span>Sprawdzasz w telefonie masę, którą wpisała firma odbierająca.</span></li>
             <li><b>Nie masz wpisu do BDO?</b><span>Wniosek do urzędu marszałkowskiego składasz sama, a my podpowiadamy krok po kroku, co wpisać.</span></li>
           </ul>
         </div>
@@ -331,7 +343,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
             <li><b>Wystawiamy karty przekazania w BDO</b><span>Wybierasz dzień odbioru w aplikacji, kartę wystawiamy my – z kodem odpadu z oficjalnego słownika BDO.</span></li>
             <li><b>Pilnujemy odbiorów i terminu 30 dni</b><span>Przypominamy o odbiorze 5 dni przed terminem. Gdy firma nie potwierdzi albo odrzuci kartę, piszemy, co zrobić.</span></li>
             <li><b>Prowadzimy ewidencję</b><span>Masę z karty od odbiorcy przenosimy do ewidencji po Twoim zatwierdzeniu. Jeśli wytwarzasz do 100 kg odpadów niebezpiecznych rocznie, ewidencją są same karty – wtedy pilnujemy ich potwierdzeń.</span></li>
-            <li><b>Szykujemy sprawozdanie przed 15 marca</b><span>Z kart i ewidencji z całego roku. Zatwierdzasz je w aplikacji, a składamy je w BDO za Ciebie.</span></li>
+            <li><b>Przygotujemy roczne sprawozdanie</b><span>Od sprawozdania za 2027 rok, z kart i ewidencji z całego roku. Tę część jeszcze testujemy.</span></li>
             <li><b>Teczka na kontrolę sanepidu i WIOŚ</b><span>Procedura postępowania z odpadami pod Twój salon, karty i ewidencja w jednym miejscu.</span></li>
           </ul>
         </div>
@@ -373,24 +385,25 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     </div>
   </section>
 
-  <section class="band" id="zapisy" aria-labelledby="zapisy-t">
+  <section class="band" aria-labelledby="zapisy-t">
     <div class="wrap join-wrap">
       <div>
         <h2 class="sec" id="cena-t">Planowana cena po starcie</h2>
         <div class="amount">39 zł <small>/ miesiąc</small></div>
         <ul class="terms">
+          <li>To kwota końcowa, nic do niej nie doliczamy</li>
           <li><b>29 zł na stałe</b> dla pierwszych 50 salonów z listy (290 zł za rok)</li>
           <li>Albo 390 zł za rok – 12 miesięcy w cenie 10</li>
           <li>Pierwszy miesiąc gratis – bez karty, bez automatycznych opłat i bez umowy na rok</li>
-          <li>Gwarancja sprawozdania: jeśli zatwierdzisz je w aplikacji do 10 marca, a z naszej winy nie trafi do BDO do 15 marca, oddamy wszystko, co zapłacisz za ten rok</li>
-          <li>Rezygnujesz w dowolnym momencie</li>
+          <li>Rezygnujesz w dowolnym momencie, a przy opłacie za rok oddajemy pieniądze za pozostałe pełne miesiące</li>
         </ul>
-        <p class="not-yet przed-startem"><b>Usługa nie jest jeszcze sprzedawana.</b> Teraz zbieramy zapisy i testujemy aplikację; ceny i gwarancja to plan na start. Sprawozdanie za 2026 rok (termin: 15 marca 2027) zrobisz z naszym darmowym poradnikiem <a href="./sprawozdanie-bdo-krok-po-kroku.html">„Sprawozdanie BDO krok po kroku”</a>.</p>
+        <p class="not-yet przed-startem"><b>Aplikacja jest w testach, jeszcze jej nie sprzedajemy.</b> Ceny to plan na start. Sprawozdanie za 2026 rok (termin: 15 marca 2027) złożysz sama z naszym darmowym poradnikiem <a href="./sprawozdanie-bdo-krok-po-kroku.html">„Sprawozdanie BDO krok po kroku”</a>.</p>
       </div>
 
+      <div class="signup" id="zapisy">
       <form class="join" id="join" novalidate>
         <h2 id="zapisy-t">Zapisz salon na listę startową</h2>
-        <p class="intro">Bezpłatnie i bez zobowiązań – teraz nic nie płacisz i nie podajesz karty. Przed startem napiszemy z ostatecznymi warunkami. Miejsce wśród pierwszych 50 salonów liczy się od daty zapisu. Bez newslettera i bez przekazywania adresu innym firmom.</p>
+        <p class="intro">Bezpłatnie i bez zobowiązań. Cenę 29 zł dostaje pierwszych 50 salonów, liczy się data zapisu. Napiszemy przed startem z ostatecznymi warunkami. Bez newslettera i bez przekazywania adresu innym firmom.</p>
         <div class="field">
           <label for="f-name">Imię</label>
           <input id="f-name" name="imie" autocomplete="given-name" required>
@@ -424,6 +437,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
         <label class="consent"><input type="checkbox" name="zgoda" id="f-zgoda" required><span>Chcę dostać e-mail o starcie Salonowego BDO i planowanej ofercie dla pierwszych 50 salonów. Zgodę mogę wycofać w każdej chwili, pisząc na kontakt@salonowebdo.pl.</span></label>
         <button class="btn" type="submit">Zapisz salon</button>
         <p class="form-msg" id="join-msg" role="status" aria-live="polite"></p>
+        <p class="maker"><b>Nazywam się Marcin Lipniak i sam tworzę Salonowe BDO.</b> Masz pytanie przed zapisem? Napisz na <a href="mailto:kontakt@salonowebdo.pl">kontakt@salonowebdo.pl</a>, odpisuję osobiście.</p>
         <details class="privacy">
           <summary>Kto przetwarza Twoje dane</summary>
           <p>Administratorem danych jest Marcin Lipniak, kontakt: <a href="mailto:kontakt@salonowebdo.pl">kontakt@salonowebdo.pl</a>.</p>
@@ -441,6 +455,7 @@ footer p { margin: 0 0 6px; max-width: 60em; }
           </ul>
         </div>
       </form>
+      </div>
     </div>
   </section>
 
@@ -460,9 +475,9 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     <div class="wrap">
       <h2 class="sec" id="faq-t">Pytania</h2>
       <details><summary>Co z moim kluczem dostępu do BDO?</summary><p>Nie podajesz nam loginu ani hasła do BDO. Klucz służy tylko do obsługi BDO Twojego salonu: kart przekazania, ewidencji i sprawozdania. Przechowujemy go zaszyfrowany i nigdy nie prosimy o niego mailem. Instrukcja: <a href="klucz-api.html">jak utworzyć klucz API w BDO</a>. W każdej chwili możesz go usunąć w BDO – nasz dostęp wygasa wtedy najpóźniej po godzinie. Po rezygnacji usuwamy Twoje dane z naszego serwera, a ewidencja zostaje w BDO.</p></details>
-      <details><summary>Moja firma od odpadów mi pomaga – po co mi to?</summary><p>Firma odbierająca odpady potwierdza ich przejęcie, a niektóre pomagają też przy wpisie do BDO. Ewidencję i sprawozdanie roczne prowadzi jednak salon jako wytwórca odpadów – i tę część robimy za Ciebie, niezależnie od tego, która firma odbiera odpady. Jeśli Twoja firma robi już wszystko w cenie odbioru, nie potrzebujesz nas.</p></details>
+      <details><summary>Moja firma od odpadów mi pomaga – po co mi to?</summary><p>Firma odbierająca odpady potwierdza ich przejęcie, a niektóre pomagają też przy wpisie do BDO. Ewidencję i sprawozdanie roczne prowadzi jednak salon jako wytwórca odpadów – i w tym pomoże aplikacja, niezależnie od tego, która firma odbiera odpady. Jeśli Twoja firma robi już wszystko w cenie odbioru, nie potrzebujesz nas.</p></details>
       <details><summary>Biuro rachunkowe robi mi sprawozdanie – po co mi to?</summary><p>Sprawozdanie to raz w roku. Salonowe BDO ma pilnować przez cały rok także kart przekazania, potwierdzeń odbioru, terminu 30 dni i teczki na kontrolę. Jeśli biuro robi to wszystko i masz spokój, nie potrzebujesz nas.</p></details>
-      <details><summary>Czy fryzjer też musi być w BDO?</summary><p>Zwykle nie. Według <a href="https://bdo.mos.gov.pl/news/czy-branza-beauty-podlega-pod-obowiazek-wpisu-do-bdo/" rel="noopener" target="_blank">komunikatu Ministerstwa Klimatu i Środowiska</a> salony fryzjerskie i kosmetyczne są zwolnione z wpisu jako wytwórcy odpadów komunalnych – chyba że wytwarzają odpady medyczne, np. strzykawki i skalpele po zabiegach medycyny estetycznej. Wpis jest więc potrzebny przede wszystkim gabinetom, w których zostają igły, ostrza i materiały z krwią.</p></details>
+      <details><summary>Czy fryzjer też musi być w BDO?</summary><p>Zwykle nie. Według <a href="https://bdo.mos.gov.pl/news/czy-branza-beauty-podlega-pod-obowiazek-wpisu-do-bdo/" rel="noopener" target="_blank">komunikatu Ministerstwa Klimatu i Środowiska</a> salony fryzjerskie i kosmetyczne są zwolnione z wpisu jako wytwórcy odpadów komunalnych – chyba że wytwarzają odpady medyczne, np. strzykawki i skalpele po zabiegach medycyny estetycznej. Drugi wyjątek to opakowania z resztkami niebezpiecznej chemii (15 01 10*). Szczegóły: <a href="./bdo-dla-fryzjera.html">BDO dla fryzjera i barbera</a>.</p></details>
       <details><summary>Co się zmieniło 1 stycznia 2025?</summary><p>Nowe rozporządzenie Ministra Klimatu i Środowiska (Dz.U. 2024 poz. 1644) usunęło odpady niebezpieczne z listy zwolnień. Wcześniej małe ilości niektórych z nich, np. opakowań po farbach i chemii (15 01 10*, do 200 kg rocznie), nie wymagały ewidencji – teraz prowadzi się ją bez względu na ilość. Odpady medyczne, takie jak igły (18 01 03*), nigdy nie były zwolnione.</p></details>
       <details><summary>Czy to oficjalna usługa BDO?</summary><p>Nie. BDO to system Ministerstwa Klimatu i Środowiska. Salonowe BDO to niezależna usługa, która łączy się z nim przez publiczne API, za Twoją zgodą i Twoim kluczem dostępu.</p></details>
       <details><summary>Czy muszę cokolwiek wpisywać?</summary><p>Nie. Masę odpadów podaje w karcie przekazania firma, która je odbiera, a my przenosimy ją do Twojej ewidencji. Kartę przekazania wystawiasz jednym kliknięciem, wybierając dzień odbioru w aplikacji. W dniu odbioru potwierdzasz w aplikacji przekazanie odpadów kierowcy.</p></details>
@@ -487,11 +502,13 @@ footer p { margin: 0 0 6px; max-width: 60em; }
   var form = document.getElementById("sprawdz");
   var out = document.getElementById("wynik");
   var bdoSel = document.getElementById("f-bdo");
+  var bdoRecznie = false;
+  bdoSel.addEventListener("change", function () { bdoRecznie = true; });
   function val(n) { var e = form.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; }
   function render() {
     var q1 = val("q1"), q2 = val("q2"), q3 = val("q3");
     // odpowiedź o wpisie przenosimy do formularza zapisu, żeby nie pytać dwa razy
-    if (q3 && !bdoSel.value) bdoSel.value = q3 === "tak" ? "Mam wpis" : "Nie mam wpisu";
+    if (q3 && !bdoRecznie) bdoSel.value = q3 === "tak" ? "Mam wpis" : "Nie mam wpisu";
     if (!q1 || !q2 || !q3) { out.removeAttribute("data-state"); out.textContent = "Zaznacz odpowiedzi, a wynik pojawi się tutaj."; return; }
     var html;
     if (q1 === "tak") {
@@ -499,13 +516,19 @@ footer p { margin: 0 0 6px; max-width: 60em; }
       html = "<strong>Prawdopodobnie tak – salon " + (q3 === "nie" ? "potrzebuje wpisu do BDO i ewidencji odpadów." : "prowadzi ewidencję odpadów w BDO.") + "</strong>" +
         "Igły, ostrza i materiały z krwią to odpady medyczne. Ministerstwo zwalnia z wpisu salony fryzjerskie i kosmetyczne tylko wtedy, gdy nie wytwarzają odpadów medycznych. " +
         "Prawdopodobny kod:<ul><li>18 01 03* – odpady zakaźne, np. igły i materiały z krwią</li></ul>" +
-        "Przy odbiorze raz w miesiącu to 12 kart przekazania w roku i sprawozdanie do 15 marca. U nas: jedno kliknięcie przy odbiorze. " +
-        (q3 === "nie" ? "Bez wpisu grozi kara administracyjna. " : "") + '<a class="btn" href="#zapisy">Zapisz salon – zrobimy to za Ciebie</a>' +
+        "Przy odbiorze raz w miesiącu to 12 kart przekazania w roku i sprawozdanie do 15 marca. " +
+        (q3 === "nie" ? "Bez wpisu grozi kara administracyjna. " : "") + '<a class="btn" href="#zapisy">Zapisz salon na listę startową</a>' +
         ' <a class="go" href="procedura.html">albo zrób za darmo procedurę odpadów na kontrolę</a>';
+    } else if (q2 !== "nie") {
+      out.setAttribute("data-state", "zalezy");
+      html = "<strong>To zależy od opakowań po chemii.</strong>" +
+        "Jeśli zostają w nich resztki niebezpiecznych substancji, to odpad 15 01 10*. Wtedy potrzebny jest wpis do BDO bez względu na ilość, a opakowań nie wolno wyrzucać do zwykłych śmieci. " +
+        "Sprawdź kartę charakterystyki produktu albo zapytaj urząd marszałkowski. " +
+        (q3 === "tak" ? "Masz już wpis – dopóki tego nie ustalisz, dalej składaj sprawozdania. " : "") +
+        '<br><a class="go" href="./czy-salon-sklada-sprawozdanie-bdo.html">Zobacz, kto musi mieć wpis i składać sprawozdanie</a>';
     } else {
       out.setAttribute("data-state", "nie");
       html = "<strong>Raczej nie musisz mieć wpisu do BDO.</strong>Według komunikatu ministerstwa odpady z salonu fryzjerskiego i kosmetycznego bez odpadów medycznych traktuje się jak komunalne, więc salon jest zwolniony z wpisu. " +
-        (q2 === "nie" ? "" : "Opakowania po farbach, utleniaczach czy acetonie oddawaj tak, jak każe Twoja gmina. ") +
         (q3 === "tak" ? "Masz już wpis – zapytaj urząd marszałkowski, czy możesz go wykreślić, zanim przestaniesz składać sprawozdania. " : "") +
         "Wróć do tego testu, gdy dodasz zabiegi z igłami. " +
         '<a class="go" href="dziennik.html">Masz autoklaw? Pobierz za darmo dziennik sterylizacji do druku</a>';
@@ -520,7 +543,8 @@ footer p { margin: 0 0 6px; max-width: 60em; }
   var join = document.getElementById("join");
   var msg = document.getElementById("join-msg");
   var btn = join.querySelector("button[type=submit]");
-  function fail(text) {
+  function fail(text, box) {
+    if (box) (box.querySelector("span") || box).append(msg); else btn.after(msg); // przy polu, bo pod przyciskiem na telefonie go nie widać
     msg.setAttribute("data-state", "err");
     msg.textContent = text;
   }
@@ -531,13 +555,13 @@ footer p { margin: 0 0 6px; max-width: 60em; }
     var bad = Array.prototype.filter.call(join.querySelectorAll("[required]"), function (f) { return f.type === "checkbox" ? !f.checked : !f.value.trim() || !f.checkValidity(); });
     if (bad.length) {
       var mail = document.getElementById("f-mail");
+      var box = bad[0].closest(".field, .consent");
       fail(bad.length === 1 && bad[0] === mail && mail.value.trim()
         ? "Sprawdź adres e-mail – brakuje w nim np. znaku @."
-        : "Uzupełnij wszystkie pola i zaznacz zgodę, żeby się zapisać.");
+        : "Uzupełnij wszystkie pola i zaznacz zgodę, żeby się zapisać.", box);
       Array.prototype.forEach.call(join.querySelectorAll("[required]"), function (f) {
         if (bad.indexOf(f) >= 0) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
       });
-      var box = bad[0].closest(".field, .consent");
       box.classList.remove("drgnij"); void box.offsetWidth; box.classList.add("drgnij");
       bad[0].focus();
       return;
