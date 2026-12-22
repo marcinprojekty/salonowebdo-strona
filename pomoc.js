@@ -149,14 +149,18 @@
   lista(Object.keys(PYTANIA));
 
   function zmierz(nazwa, dane) { if (window.posthog) posthog.capture(nazwa, dane); }
+  var spokojnie = matchMedia("(prefers-reduced-motion: reduce)");
   function mrugnij() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (spokojnie.matches) return;
     buzia.querySelector(".oczy").animate({ transform: ["none", "scaleY(.12)", "none"] }, { duration: 200, delay: 180 });
   }
-  function patrz(el) { // źrenice w stronę pytania, jak w rolkach
-    var m = buzia.getBoundingClientRect(), r = el.getBoundingClientRect();
-    var x = r.left + r.width / 2 - m.left - m.width / 2, y = r.top + r.height / 2 - m.top - m.height * .4, n = Math.hypot(x, y) || 1;
-    buzia.querySelector(".zrenice").style.transform = "translate(" + x / n * 9 + "px," + y / n * 9 + "px)";
+  function spojrz(svg, cx, cy) { // źrenice w stronę punktu; blisko maskotki wychylają się mniej, żeby nie skakały
+    var m = svg.getBoundingClientRect(), x = cx - m.left - m.width / 2, y = cy - m.top - m.height * .4, n = Math.max(Math.hypot(x, y), 40);
+    svg.querySelector(".zrenice").style.transform = "translate(" + x / n * 6 + "px," + y / n * 6 + "px)";
+  }
+  function patrz(el) {
+    var r = el.getBoundingClientRect();
+    spojrz(buzia, r.left + r.width / 2, r.top + r.height / 2);
   }
   function lista(ids) {
     ul.innerHTML = ids.map(function (id) { return '<li><button type="button" data-id="' + id + '">' + PYTANIA[id].p + "</button></li>"; }).join("");
@@ -199,9 +203,10 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && host.classList.contains("otwarte")) zamknij(document.activeElement === host);
   });
-  ["pointerover", "focusin"].forEach(function (z) {
-    srodek.addEventListener(z, function (e) { var b = e.target.closest("li button"); if (b) patrz(b); });
-  });
+  srodek.addEventListener("focusin", function (e) { var b = e.target.closest("li button"); if (b) patrz(b); });
+  document.addEventListener("pointermove", function (e) { // oczy za kursorem; na dotyku kursora nie ma
+    if (e.pointerType === "mouse" && !spokojnie.matches) spojrz(host.classList.contains("otwarte") ? buzia : kulka.firstChild, e.clientX, e.clientY);
+  }, { passive: true });
   okno.addEventListener("click", function (e) {
     var b = e.target.closest("li button"), a = e.target.closest("a");
     if (b && b.dataset.id) odpowiedz(b.dataset.id);
