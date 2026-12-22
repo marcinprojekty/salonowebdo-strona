@@ -60,10 +60,10 @@
     }
   };
 
-  // rysunek i proporcje jak w rolkach
+  // rysunek jak w rolkach, oczy trochę większe, żeby źrenice miały miejsce na ruch za kursorem
   var MASKOTKA = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#c8285e"/><circle cx="70" cy="62" r="34" fill="#fff" fill-opacity=".12"/>' +
-    '<g class="oczy"><ellipse cx="72" cy="78" rx="13" ry="17" fill="#fff"/><ellipse cx="128" cy="78" rx="13" ry="17" fill="#fff"/>' +
-    '<g class="zrenice"><circle cx="72" cy="82" r="7" fill="#1d2b2c"/><circle cx="128" cy="82" r="7" fill="#1d2b2c"/></g></g>' +
+    '<g class="oczy"><ellipse cx="70" cy="74" rx="17" ry="21" fill="#fff"/><ellipse cx="126" cy="74" rx="17" ry="21" fill="#fff"/>' +
+    '<g class="zrenice"><circle cx="70" cy="74" r="8" fill="#1d2b2c"/><circle cx="126" cy="74" r="8" fill="#1d2b2c"/></g></g>' +
     '<path d="M58 118 L88 146 L144 104" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var CSS = `
@@ -123,7 +123,7 @@
       .okno { transform: scale(.9) translateY(10px); transition: transform 220ms cubic-bezier(.23, 1, .32, 1), opacity 160ms, visibility 0s 220ms; }
       :host(.otwarte) .okno { transition-delay: 0s; } /* widoczne od pierwszej klatki, inaczej fokus nie wejdzie */
       .zapis { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
-      .zrenice { transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+      .zrenice, .oczy { transition: transform 70ms ease-out, translate 70ms ease-out; }
       .srodek { scroll-behavior: smooth; }
       .pyt, .odp { animation: wejdz 220ms cubic-bezier(.23, 1, .32, 1) both; }
       .odp { animation-delay: 60ms; }
@@ -154,9 +154,10 @@
     if (spokojnie.matches) return;
     buzia.querySelector(".oczy").animate({ transform: ["none", "scaleY(.12)", "none"] }, { duration: 200, delay: 180 });
   }
-  function spojrz(svg, cx, cy) { // źrenice w stronę punktu; blisko maskotki wychylają się mniej, żeby nie skakały
-    var m = svg.getBoundingClientRect(), x = cx - m.left - m.width / 2, y = cy - m.top - m.height * .4, n = Math.max(Math.hypot(x, y), 40);
-    svg.querySelector(".zrenice").style.transform = "translate(" + x / n * 6 + "px," + y / n * 6 + "px)";
+  function spojrz(svg, cx, cy) { // źrenice i lekko całe oczy w stronę punktu, tym mocniej, im jest dalej
+    var m = svg.getBoundingClientRect(), x = cx - m.left - m.width / 2, y = cy - m.top - m.height * .37, n = Math.hypot(x, y) + 90;
+    svg.querySelector(".zrenice").style.transform = "translate(" + x / n * 10 + "px," + y / n * 14 + "px)";
+    svg.querySelector(".oczy").style.translate = x / n * 12 + "px " + y / n * (y < 0 ? 12 : 2) + "px"; // w dół mniej, bo tam jest uśmiech
   }
   function patrz(el) {
     var r = el.getBoundingClientRect();
