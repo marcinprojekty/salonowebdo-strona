@@ -42,7 +42,7 @@
     dane: {
       p: "Czy moje dane są bezpieczne?",
       o: ["Nie podajesz nam loginu ani hasła do BDO. Po starcie aplikacja połączy się Twoim kluczem API. Przechowujemy go zaszyfrowany, a Ty w każdej chwili możesz go usunąć w BDO.",
-        "Przy zapisie na listę podajesz imię, e-mail, rodzaj salonu i to, czy masz wpis do BDO. Adresu nie przekazujemy innym firmom."],
+        "Przy zapisie na listę podajesz imię, e-mail, rodzaj salonu i to, czy masz wpis do BDO. Zapisujemy też, skąd trafiasz na stronę, i wynik testu, jeśli go zrobisz. Adresu nie przekazujemy innym firmom."],
       link: [G + "#dane", "Kto przetwarza Twoje dane"],
       dalej: ["klucz", "czlowiek"]
     },
@@ -178,6 +178,10 @@
     mrugnij();
     zmierz("pomoc_pytanie", { pytanie: q.p });
   }
+  function rozwin(hash) { // <details> nie otwiera się samo od kotwicy
+    var el = document.getElementById(hash.slice(1));
+    if (el && "open" in el) el.open = true;
+  }
   function otworz() {
     host.classList.add("otwarte");
     kulka.setAttribute("aria-expanded", "true");
@@ -206,7 +210,7 @@
     // kliknięcia w shadow DOM nie docierają do pomiaru na stronie, więc te same zdarzenia wysyłamy stąd
     if (a.hash === "#zapisy") zmierz("klik_zapis", { miejsce: "pomoc" });
     else if (a.protocol === "mailto:") zmierz("klik_kontakt", { miejsce: "pomoc" });
-    if (a.hash) zamknij();
+    if (a.hash) { rozwin(a.hash); zamknij(); }
   });
 
   var pod = new Set();
@@ -218,4 +222,5 @@
   document.querySelectorAll("form, button, a.btn, a.cta").forEach(function (el) { io.observe(el); });
 
   document.body.append(host);
+  rozwin(location.hash);
 })();
