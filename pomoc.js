@@ -123,7 +123,7 @@
       .okno { transform: scale(.9) translateY(10px); transition: transform 220ms cubic-bezier(.23, 1, .32, 1), opacity 160ms, visibility 0s 220ms; }
       :host(.otwarte) .okno { transition-delay: 0s; } /* widoczne od pierwszej klatki, inaczej fokus nie wejdzie */
       .zapis { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
-      .zrenice, .oczy { transition: transform 70ms ease-out, translate 70ms ease-out; }
+      .zrenice { transition: transform 70ms ease-out; }
       .srodek { scroll-behavior: smooth; }
       .pyt, .odp { animation: wejdz 220ms cubic-bezier(.23, 1, .32, 1) both; }
       .odp { animation-delay: 60ms; }
@@ -154,10 +154,9 @@
     if (spokojnie.matches) return;
     buzia.querySelector(".oczy").animate({ transform: ["none", "scaleY(.12)", "none"] }, { duration: 200, delay: 180 });
   }
-  function spojrz(svg, cx, cy) { // źrenice i lekko całe oczy w stronę punktu, tym mocniej, im jest dalej
+  function spojrz(svg, cx, cy) { // same źrenice w stronę punktu, tym mocniej, im jest dalej; 9 i 13 to najdalej, jak się mieszczą w oku
     var m = svg.getBoundingClientRect(), x = cx - m.left - m.width / 2, y = cy - m.top - m.height * .37, n = Math.hypot(x, y) + 90;
-    svg.querySelector(".zrenice").style.transform = "translate(" + x / n * 10 + "px," + y / n * 14 + "px)";
-    svg.querySelector(".oczy").style.translate = x / n * 12 + "px " + y / n * (y < 0 ? 12 : 2) + "px"; // w dół mniej, bo tam jest uśmiech
+    svg.querySelector(".zrenice").style.transform = "translate(" + x / n * 9 + "px," + y / n * 13 + "px)";
   }
   function patrz(el) {
     var r = el.getBoundingClientRect();
