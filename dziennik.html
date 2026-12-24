@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <link rel="canonical" href="https://salonowebdo.pl/dziennik.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dziennik sterylizacji autoklawu do druku – Salonowe BDO</title>
-<meta name="description" content="Darmowy dziennik sterylizacji autoklawu dla salonu: tabela cykli i testów (Bowie-Dick, test próżni, test biologiczny) na miesiąc, gotowa do wydruku na A4.">
+<title>Dziennik sterylizacji do druku (PDF, A4): darmowy wzór dla salonu</title>
+<meta name="description" content="Darmowy dziennik sterylizacji autoklawu dla gabinetu kosmetycznego: tabela cykli i testów na miesiąc, do druku lub PDF. Do tego: czy salon musi mieć autoklaw.">
 <meta property="og:title" content="Dziennik sterylizacji autoklawu do druku">
 <meta property="og:description" content="Wpisz nazwę salonu i autoklaw, wybierz miesiąc i wydrukuj dziennik cykli i testów. Nic nie wysyłasz.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://salonowebdo.pl/dziennik.html">
+<meta property="og:site_name" content="Salonowe BDO">
+<meta property="og:image" content="https://salonowebdo.pl/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f5f6f3">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2b2c'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23c8285e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./ikona.png">
+<link rel="apple-touch-icon" href="./ikona.png">
 <style>
 @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap;
   src: url(fonts/onest-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -44,6 +50,9 @@ button.alt { background: var(--ink); color: #fff; }
 .err { color: #b3261e; font-weight: 600; min-height: 1.6em; margin: 8px 0 0; }
 .note { font-size: 14px; color: var(--ink-soft); margin: 12px 0 0; }
 #wynik[hidden], .after[hidden] { display: none; }
+.wiedza { max-width: 44em; margin: 8px 0 48px; }
+.wiedza h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; margin: 36px 0 10px; text-wrap: balance; }
+.wiedza .src { font-size: 14px; color: var(--ink-soft); }
 .after { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 24px; margin: 24px 0 40px; }
 .after h2 { margin: 0 0 8px; font-size: 22px; }
 .after p { margin: 0 0 14px; color: #d8e2df; }
@@ -107,8 +116,8 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
 
 <main class="wrap">
   <div class="intro">
-    <h1>Dziennik sterylizacji autoklawu do druku</h1>
-    <p class="lead">Gotowy dziennik na miesiąc: tabela cykli sterylizacji i osobna tabela testów (Bowie-Dicka, próżni, biologicznego i przeglądów). Wpisz nazwę salonu i autoklaw, wybierz miesiąc i wydrukuj na A4 poziomo. Za darmo.</p>
+    <h1>Dziennik sterylizacji do druku</h1>
+    <p class="lead">Gotowy dziennik autoklawu na miesiąc: tabela cykli sterylizacji i osobna tabela testów (Bowie-Dicka, próżni, biologicznego i przeglądów). Wpisz nazwę salonu i autoklaw, wybierz miesiąc i wydrukuj na A4 poziomo. Za darmo.</p>
   </div>
 
   <form class="gen" id="gen" novalidate>
@@ -154,15 +163,37 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
     <div class="btns noprint" style="margin-bottom:16px"><button class="alt" type="button" id="g-druk">Drukuj albo zapisz jako PDF</button></div>
     <div class="doc" id="doc"></div>
     <div class="after" id="after" hidden>
-      <h2>Wolisz dziennik w telefonie?</h2>
-      <p>W aplikacji Salonowe BDO dziennik sterylizacji jest w telefonie: wpis cyklu w kilka sekund, przypomnienia o testach, etykiety pakietów z datą ważności i PDF na kontrolę. Usługa nie jest jeszcze sprzedawana – zapisz salon na listę startową, a napiszemy przed startem.</p>
+      <h2>Sterylizacja zapisana. A odpady po zabiegach?</h2>
+      <p>Igły, ostrza i materiały z krwią trzeba oddać firmie i mieć na to kartę w BDO. Budujemy aplikację, która wystawi kartę i przypomni o odbiorze, a Ty tylko zatwierdzisz w telefonie. Usługa nie jest jeszcze sprzedawana – zapisz salon na listę startową, a napiszemy przed startem.</p>
       <a class="cta" href="./?utm_source=dziennik#zapisy">Zapisz salon na listę startową</a>
     </div>
+  </section>
+
+  <section class="wiedza noprint">
+    <h2 id="autoklaw">Czy salon musi mieć autoklaw?</h2>
+    <p>Własnego niekoniecznie. <a href="https://www.gov.pl/web/gis/zalecenia-i-wymagania-higieniczno-sanitarne-glownego-inspektora-sanitarnego-w-zakresie-swiadczenia-uslug-beauty" rel="noopener" target="_blank">Zalecenia Głównego Inspektora Sanitarnego dla branży beauty</a> z sierpnia 2026 mówią, co sterylizować, i dopuszczają dwie drogi:</p>
+    <ul>
+      <li><b>Własny sterylizator.</b> GIS zaleca sterylizację parą wodną w nadciśnieniu, w urządzeniu zgodnym co najmniej z normą PN-EN 13060. Tak działają autoklawy.</li>
+      <li><b>Firma zewnętrzna.</b> Wtedy trzymasz dowody, że sterylizujesz regularnie: umowę, faktury i dziennik wydawania oraz odbioru narzędzi.</li>
+    </ul>
+    <p>Sterylizacja dotyczy narzędzi wielorazowych, które naruszają skórę albo mogą to zrobić. W tabelach GIS są tu m.in. cążki do skórek, nożyczki i obcinacze do paznokci, wielorazowy odpychacz do skórek oraz pęseta do przedłużania rzęs. Pilniki papierowe są jednorazowe, więc ich się nie sterylizuje.</p>
+
+    <h2>Po co salonowi dziennik sterylizacji?</h2>
+    <p>Żeby umieć pokazać, że każdy cykl był skuteczny. Według GIS klientka może poprosić o dokumentację potwierdzającą skuteczność sterylizacji, a salonowi zaleca zapisy, które pozwalają powiązać narzędzia użyte u danej klientki z konkretną sterylizacją. O taką dokumentację może też zapytać sanepid.</p>
+
+    <h2>Co i jak często sprawdzać?</h2>
+    <ul>
+      <li><b>Każdy cykl:</b> czas, temperatura i ciśnienie oraz wskaźnik chemiczny.</li>
+      <li><b>Co najmniej raz w tygodniu:</b> test biologiczny. To zalecenie GIS, a Twój powiatowy sanepid może podać inną częstotliwość.</li>
+      <li><b>Co najmniej raz w roku:</b> kontrola urządzenia w autoryzowanym serwisie, chyba że producent zaleca inaczej.</li>
+    </ul>
+    <p>Pracujesz przy paznokciach albo rzęsach? Zobacz też, <a href="./bdo-stylistka-paznokci-rzes.html">kiedy stylistka potrzebuje wpisu do BDO</a>, i <a href="./procedura.html">zrób za darmo procedurę odpadów</a>.</p>
+    <p class="src">Stan na 24 grudnia 2026. Źródło: Główny Inspektorat Sanitarny, Zalecenia i wymagania higieniczno-sanitarne w zakresie świadczenia usług beauty (rozdziały o dekontaminacji i jej kontroli, załącznik nr 3).</p>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Pola dziennika odpowiadają zapisom w aplikacji Salonowe BDO. Wymagania sanepidu dotyczące dokumentacji sterylizacji (np. częstotliwość testu biologicznego) różnią się między powiatami – sprawdź je w swoim sanepidzie. To nie jest porada prawna.</p>
+  <p>Wzór dostosuj do swojego urządzenia i instrukcji producenta. Wymagania sanepidu dotyczące dokumentacji sterylizacji (np. częstotliwość testu biologicznego) różnią się między powiatami – sprawdź je w swoim sanepidzie. To nie jest porada prawna.</p>
   <p>Salonowe BDO nie jest powiązane z Ministerstwem Klimatu i Środowiska ani z systemem BDO. Kontakt: <a href="mailto:kontakt@salonowebdo.pl">kontakt@salonowebdo.pl</a></p>
 </footer>
 
@@ -172,7 +203,6 @@ function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.cla
 (function () {
   var MIESIACE = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
   var WIERSZY_CYKLI = 25, WIERSZY_TESTOW = 10;
-  // kolumny jak pola cyklu i testu w aplikacji (aplikacja/sterylizacja.py)
   var KOL_CYKLE = [
     ["Data", "", "8%"], ["Nr cyklu w dniu", "", "6%"], ["Godzina", "", "6.5%"],
     ["Program", "134°C / 121°C / inny", "9%"], ["Wskaźnik chemiczny", "prawidłowy / nieprawidłowy", "10.5%"],

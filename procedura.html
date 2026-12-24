@@ -9,9 +9,15 @@
 <meta property="og:title" content="Darmowa procedura postępowania z odpadami dla salonu">
 <meta property="og:description" content="Wpisz nazwę salonu, zaznacz zabiegi i wydrukuj procedurę na kontrolę. Nic nie wysyłasz.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://salonowebdo.pl/procedura.html">
+<meta property="og:site_name" content="Salonowe BDO">
+<meta property="og:image" content="https://salonowebdo.pl/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f5f6f3">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2b2c'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23c8285e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./ikona.png">
+<link rel="apple-touch-icon" href="./ikona.png">
 <style>
 @font-face { font-family: "Onest"; font-style: normal; font-weight: 400 800; font-display: swap;
   src: url(fonts/onest-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -153,7 +159,7 @@ footer { padding: 24px 0 40px; font-size: 14px; color: var(--ink-soft); }
     <div class="doc" id="doc"></div>
     <div class="after" id="after" hidden>
       <h2>Procedura jest. A karty, ewidencja i sprawozdanie?</h2>
-      <p>Salonowe BDO wystawia karty przekazania jednym kliknięciem, po każdym odbiorze przygotowuje wpis do ewidencji w BDO, który tylko zatwierdzasz, i przygotowuje sprawozdanie do 15 marca. Usługa nie jest jeszcze sprzedawana – zapisz salon na listę startową, a napiszemy przed startem.</p>
+      <p>Salonowe BDO wystawia karty przekazania jednym kliknięciem, po każdym odbiorze przygotowuje wpis do ewidencji w BDO, który tylko zatwierdzasz, a w kolejnych latach przygotuje też sprawozdanie. Usługa nie jest jeszcze sprzedawana – zapisz salon na listę startową, a napiszemy przed startem.</p>
       <a class="cta" href="./?utm_source=procedura#zapisy">Zapisz salon na listę startową</a>
     </div>
   </section>
@@ -178,7 +184,7 @@ function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.cla
   };
   var ZABIEGI = {
     igly: ["18 01 03*", "18 01 04"], podologia: ["18 01 03*", "18 01 01", "18 01 04"],
-    mani: ["18 01 01", "18 01 04", "15 01 10*"], kwasy: ["18 01 06*", "15 01 10*"], farby: ["15 01 10*"]
+    mani: ["18 01 03*", "15 01 10*"], kwasy: ["18 01 06*", "15 01 10*"], farby: ["15 01 10*"]
   };
   var form = document.getElementById("gen"), doc = document.getElementById("doc"), err = document.getElementById("g-err");
   function v(id) { return document.getElementById(id).value.replace(/\s+/g, " ").trim(); }
@@ -217,6 +223,7 @@ function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.cla
       var x = KODY[k]; return [k, x.opis, (x.nieb ? "niebezpieczny – " : "") + x.grupa, x.worek || "zamykany pojemnik, osobno od odpadów komunalnych"];
     })));
     add(el("p", "Gwiazdka przy kodzie oznacza odpad niebezpieczny, zgodnie z katalogiem odpadów i systemem BDO."));
+    if (wybrane.indexOf("mani") >= 0) add(el("p", "Manicure i pedicure: jednorazowe pilniki, drewniane patyczki i separatory bez śladów krwi to odpady komunalne (zalecenia GIS z sierpnia 2026). Kod 18 01 03* dotyczy ostrzy i materiałów z krwią, a 15 01 10* opakowań z resztkami niebezpiecznej chemii."));
     add(el("h3", "3. Zbieranie"));
     add(list([
       "Odpady zbiera się w miejscu ich powstania, od razu po zabiegu, do oznakowanego worka albo pojemnika.",
@@ -225,7 +232,7 @@ function drgnij(el) { el.classList.remove("drgnij"); void el.offsetWidth; el.cla
       "Worek lub pojemnik napełnia się najwyżej do 2/3 objętości. Zamkniętego worka ani pojemnika nie otwiera się ponownie.",
       "Worek lub pojemnik w gabinecie zamyka się i wymienia najpóźniej 72 godziny od otwarcia, nawet jeśli nie jest pełny. Dopiero zamknięty idzie do przechowania.",
       "Uszkodzony worek lub pojemnik wkłada się w całości do nowego, takiego samego.",
-      "Odpadów zabiegowych nie wolno wrzucać do odpadów komunalnych ani do kanalizacji."]));
+      "Odpadów z tabeli w punkcie 2 nie wolno wrzucać do odpadów komunalnych ani do kanalizacji."]));
     add(el("h3", "4. Oznakowanie"));
     add(el("p", "Każdy worek i pojemnik ma etykietę z kodem odpadu, nazwą salonu, numerem REGON oraz datą i godziną otwarcia i zamknięcia. Etykiety zwykle są na pojemnikach od firmy odbierającej odpady – dane salonu oraz datę i godzinę wpisuje się na nich długopisem."));
     add(el("h3", "5. Przechowywanie do odbioru"));
